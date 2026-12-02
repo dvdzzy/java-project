@@ -1,0 +1,29 @@
+Task 1
+
+@Controller handles web requests. @ResponseBody returns the method result directly in the HTTP response. The hello method returns text. The greeting method adds the name to the model and returns the greeting template. If no name is provided, the default name is World.
+
+Task 2A
+
+ProductController receives requests. ProductRequest stores incoming data. ProductService handles the operations. ProductMapper copies data between the request, product and response. ProductRepository stores products. ProductResponse contains the data returned to the client.
+
+OldProductRepository is the HashMap version from the first part of the exercise. The final application uses ProductRepository and H2.
+
+Task 2C
+
+The controller receives the product id from the URL. The service calls findById in the repository. If the product exists, the mapper creates a response. If it does not exist, the service throws ProductNotFoundException.
+
+Task 2D
+
+ProductExceptionSupplier creates the exception. ProductExceptionAdvisor handles it and returns an ErrorMessageResponse with status 404.
+
+Task 2E and Task 2F
+
+POST creates a product and returns status 201. GET returns one product or all products with status 200. PUT changes the product name and returns the updated product with status 200, as shown in the example code. DELETE removes the product and returns status 204. An empty list is returned when there are no products.
+
+Task 2G
+
+ProductRepository inherits methods such as save, findById, findAll and deleteById from JpaRepository and its parent interfaces. Spring Data JPA creates the repository implementation when the application starts. Hibernate maps Product objects to the PRODUCTS table and executes the SQL statements.
+
+Task 2H
+
+Use the Postman collection or Swagger to create, read, update and delete products. Open the H2 console at http://localhost:8080/console and connect with JDBC URL jdbc:h2:mem:testdb, user sa and an empty password. Run the query in database-check.sql after each operation. The H2 database is kept in memory and its contents disappear when the application stops.

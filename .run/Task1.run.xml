@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Task1" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="pl.edu.vistula.firstprojectjavaspring.FirstProjectJavaSpringApplication" />
+    <module name="first-project-java-spring" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/FirstProjectJavaSpring" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
