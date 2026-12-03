@@ -1,36 +1,35 @@
-# Exercise 16 - First Two Spring Framework Apps
+# Java Exercise 16
 
 Davud Sahibzada - Student ID: 77831
 
-## Application description
+## About the project
 
-This project contains two Spring Boot applications.
+There are two Spring Boot applications in this project.
 
-**FirstProjectJavaSpring** is a simple web application. The home endpoint returns a text message. The `/greeting` endpoint reads a name from the URL and displays it on an HTML page with the Vistula logo. If no name is given, the page uses `World`.
+**FirstProjectJavaSpring** has a home page with a short message and a greeting page with the Vistula logo. The greeting uses the name given in the URL. For example, `?name=Vistula` shows `Hello, Vistula!`. Without a name, it shows `Hello, World!`.
 
-**FirstRestAPI** manages products. Each product has an ID and a name. The API can create, find, update, list and delete products. Products are stored in an H2 database using Spring Data JPA and Hibernate. If a product does not exist, the application returns a JSON error message with status `404`.
+**FirstRestAPI** is for adding, finding, updating and deleting products. Each product has an ID and a name. The data is saved in H2 and can be checked in the H2 console. Swagger is used to send requests and see the results. A request for a product that does not exist returns `404`.
 
 ## Technologies used
 
 - Java 21
 - Maven
-- Spring Boot 4.2.0 and Spring Web MVC
-- Thymeleaf for the HTML page
-- Spring Data JPA and Hibernate for database operations
-- H2 for the in-memory database
-- springdoc-openapi 3.2.1 and Swagger UI for API documentation and testing
+- Spring Boot 4.2.0
+- Spring Web MVC and Thymeleaf
+- Spring Data JPA, Hibernate and H2
+- Swagger UI with springdoc-openapi 3.2.1
 
-Lombok and Spring Boot DevTools are also included in the Maven dependencies from the exercise. Constructors, getters and setters are written manually.
+Lombok and Spring Boot DevTools are included in the exercise setup. The constructors, getters and setters are written out in the code.
 
 ## How to run
 
-Install JDK 21 and Maven. Open the main `pom.xml` in IntelliJ IDEA and reload the Maven project, or build both applications from the project folder:
+Use Java 21. Open the main `pom.xml` in IntelliJ IDEA and reload Maven. With Maven installed, both applications can also be built from the project folder:
 
 ```bash
 mvn clean package
 ```
 
-The following commands use different ports so both applications can run at the same time. These are also the ports shown in the screenshots. Without the port option, each application uses port `8080`.
+The screenshots use port `8082` for the first app and `8081` for the API, so both can run at the same time. The commands below use the same ports. The default port for both apps is `8080`.
 
 ### FirstProjectJavaSpring
 
@@ -38,7 +37,7 @@ The following commands use different ports so both applications can run at the s
 java -jar FirstProjectJavaSpring/target/first-project-java-spring-0.0.1-SNAPSHOT.jar --server.port=8082
 ```
 
-Open the [home endpoint](http://localhost:8082/) or the [greeting page](http://localhost:8082/greeting?name=Vistula).
+Open the [home page](http://localhost:8082/) or the [greeting page](http://localhost:8082/greeting?name=Vistula).
 
 ### FirstRestAPI
 
@@ -52,7 +51,13 @@ java -jar FirstRestAPI/target/first-rest-api-0.0.1-SNAPSHOT.jar --server.port=80
 - [OpenAPI JSON](http://localhost:8081/v3/api-docs)
 - [H2 console](http://localhost:8081/console/)
 
-In the H2 console, use JDBC URL `jdbc:h2:mem:testdb`, username `sa` and an empty password. Hibernate creates the `PRODUCTS` table automatically. The database is kept in memory, so its contents disappear when the application stops.
+For the H2 console, enter:
+
+- JDBC URL: `jdbc:h2:mem:testdb`
+- Username: `sa`
+- Password: leave it empty
+
+Hibernate creates the `PRODUCTS` table. H2 stores the data in memory, so stopping the application clears the products.
 
 ## API endpoints
 
@@ -64,7 +69,7 @@ In the H2 console, use JDBC URL `jdbc:h2:mem:testdb`, username `sa` and an empty
 | PUT | `/api/v1/products/{id}` | Update a product | 200 |
 | DELETE | `/api/v1/products/{id}` | Delete a product | 204 |
 
-Example POST body:
+To add a product, send this POST body:
 
 ```json
 {
@@ -72,7 +77,7 @@ Example POST body:
 }
 ```
 
-Example PUT body for product `1`:
+To change the name of product `1`, send this PUT body:
 
 ```json
 {
@@ -81,37 +86,37 @@ Example PUT body for product `1`:
 }
 ```
 
-## Screenshots and use cases
+## Screenshots
 
-These screenshots were taken from the applications running locally in Chrome.
+The screenshots below show the apps running on the computer in Chrome.
 
 ### Greeting page
 
-The name `Vistula` is read from the URL and displayed with the university logo.
+Opening `/greeting?name=Vistula` shows this page.
 
 ![Greeting page with the Vistula logo](docs/screenshots/greeting.png)
 
 ### Swagger UI
 
-Swagger displays all five product operations and the request and response schemas.
+These are the five requests available in Swagger.
 
 ![Product operations in Swagger UI](docs/screenshots/swagger-overview.png)
 
 ### Create and read a product
 
-A POST request creates `Book` and returns status `201` with the generated ID. A GET request then returns the saved product with status `200`.
+POST adds a product called `Book`. The response is `201`, and the product gets ID `1`. GET then returns the same product with status `200`.
 
 ![Creating Book with a 201 response](docs/screenshots/create-product.png)
 
 ![Reading the saved product with a 200 response](docs/screenshots/read-product.png)
 
-The H2 console shows the same product after running `SELECT * FROM PRODUCTS;`.
+Running `SELECT * FROM PRODUCTS;` in H2 shows the saved product.
 
 ![Book stored in the H2 PRODUCTS table](docs/screenshots/h2-created.png)
 
 ### Update a product
 
-A PUT request changes the name to `Notebook` and returns status `200`. The product keeps the same ID. The SQL result confirms that the change was saved.
+PUT changes `Book` to `Notebook`. The response is `200`, and the ID stays the same. The new name also appears in H2.
 
 ![Updating the product to Notebook](docs/screenshots/update-product.png)
 
@@ -119,7 +124,7 @@ A PUT request changes the name to `Notebook` and returns status `200`. The produ
 
 ### Delete a product
 
-A DELETE request returns status `204` with no response body. The H2 query `SELECT COUNT(*) AS PRODUCT_COUNT FROM PRODUCTS;` then returns `0`.
+DELETE removes the product and returns `204` with no body. After that, `SELECT COUNT(*) AS PRODUCT_COUNT FROM PRODUCTS;` returns `0`.
 
 ![Deleting the product with a 204 response](docs/screenshots/delete-product.png)
 
@@ -127,7 +132,7 @@ A DELETE request returns status `204` with no response body. The H2 query `SELEC
 
 ### Product not found
 
-Trying to read the deleted product returns status `404` and a JSON message explaining that the product was not found.
+Trying to get the deleted product returns `404` with the message `Product with 1 not found`.
 
 ![404 response for a product that does not exist](docs/screenshots/product-not-found.png)
 
